@@ -47,14 +47,14 @@ Useful commands:
 
 ## How the site is structured (pages)
 
-| URL              | Purpose                                         | Content sources                                                         |
-| ---------------- | ----------------------------------------------- | ----------------------------------------------------------------------- |
+| URL              | Purpose                                                       | Content sources                                                                 |
+| ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `/` (About)      | Portrait, name, **Now** line, bio, recent news, selected pubs | `site.yaml` (`now`), `socials.yaml`, `content/news/`, `selected.yaml` + CV pubs |
-| `/news/`         | Full news list                                  | `content/news/`                                                         |
-| `/publications/` | All CV-listed works (Latest / Most cited)         | `vendor/cv` + `citations.yaml` (+ optional OpenAlex)                    |
-| `/writing/`      | Essays published elsewhere                      | `essays.yaml`                                                            |
-| `/blog/`         | Blog posts, newest first                        | `content/blog/`                                                          |
-| `/cv/`           | PDF + short summary                             | `public/cv/…`, `site.yaml`, `socials.yaml`                              |
+| `/news/`         | Full news list                                                | `content/news/`                                                                 |
+| `/publications/` | All CV-listed works (Latest / Most cited)                     | `vendor/cv` + `citations.yaml` (+ optional OpenAlex)                            |
+| `/writing/`      | Essays published elsewhere                                    | `essays.yaml`                                                                   |
+| `/blog/`         | Blog posts, newest first                                      | `content/blog/`                                                                 |
+| `/cv/`           | PDF + short summary                                           | `public/cv/…`, `site.yaml`, `socials.yaml`                                      |
 
 Nav is defined in `src/layouts/BaseLayout.astro`.
 
@@ -140,6 +140,23 @@ Post body in Markdown / MDX…
 - Sorted **newest first**.
 - URL shape: `/blog/<filename-stem>/` (from the file id Astro assigns).
 - This is **not** branded _Of Fish and Fascists_ — that name is reserved for the book.
+
+Set `show_toc: false` in a post's frontmatter to hide its contents sidebar,
+for example when the post contains a wide interactive graphic.
+
+### Preview an unpublished draft
+
+Keep drafts in `drafts/blog/` (git-ignored). The development server also serves
+these files at `/blog/<filename-stem>/`; a draft overrides a published post with
+the same filename stem locally. Drafts are excluded from production builds.
+
+```bash
+pnpm exec astro dev --background --port 4322
+```
+
+For an Astro component inside a post, use `.mdx` and import it with the
+`@components/` alias. This import works both in `drafts/blog/` and after moving
+the post into `src/content/blog/`.
 
 ---
 

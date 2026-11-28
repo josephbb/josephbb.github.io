@@ -1,0 +1,76 @@
+---
+title: 'Manufacturing Independence in AI Evaluation'
+date: 2026-11-28
+description: 'Forget who watches the watchers, who funds them?'
+social_image: '/assets/img/og/manufacturing-independence-in-ai-evaluation.png'
+tags: [ai evaluation, funding, effective altruism]
+show_toc: false
+---
+
+import InteractiveGraph from '@components/InteractiveGraph.astro';
+
+This year has been dominated by reports of AI gone awry, such that crank claims that AI is poised to destroy humanity have found their way into the [New York Times' Thanksgiving advice](https://www.nytimes.com/2026/11/25/technology/thanksgiving-ai-doom-family.html). Against this backdrop, a group called the AI Evaluator Forum released an [open letter](https://aievaluatorforum.org/initiatives/embedded-evaluation-letter) outlining the conditions under which so-called "embedded evaluators" should operate. This model of governance borrows not so discreetly from [resident inspectors in nuclear safety](https://www.nrc.gov/about-nrc/employment/careerpaths/explore-careers/resident-inspector).
+
+There's a lot that could be said about this framing, the letter, and its motivations, but I want to focus on just one bullet point:
+
+> **Frontier AI companies should rely on evaluators that are meaningfully independent,**
+
+The AI Evaluator Forum is a collection of twelve self-described ["leading research organizations"](https://aievaluatorforum.org/about/mission), tasking themselves with advancing the "rigor, credibility, and impact of independent AI evaluations". But who are these orgs and who funds them?
+
+## The revolving door
+
+If you open the AI Evaluator Forum's [member websites](https://aievaluatorforum.org/about/members), you'll notice an oddly consistent style across many of them. Digging deeper, you'll find recurring names on boards and elsewhere. For example, [Rajiv Dattani](https://metr.org/team/rajiv-dattani/) is a METR board member and former COO who previously served as a founding advisor at Transluce. With a few exceptions (e.g., CDT), many of these organizations are part of a much larger ecosystem that has [grown on a wave of effective altruism money](https://citp.princeton.edu/sites/g/files/toruqf6781/files/documents/emerging-trends-paper.pdf#page=39), nominally aimed at existential risks and AI safety.
+
+It is difficult to overstate how intertwined these organizations are with industry and effective altruism charities. Consider [Guidelight](https://guidelight.ai/). Page Hedley, its CEO and co-founder, is [described as follows](https://guidelight.ai/team/page-hedley):
+
+> He previously served as OpenAI's policy and ethics advisor, a research fellow at Georgetown's Center for Security and Emerging Technology, and AI program director at Longview Philanthropy. He also launched a technology forecasting platform at Georgetown and co-founded the Forecasting Research Institute.
+
+In other words, Guidelight's co-founder has moved through the revolving door connecting industry (OpenAI), [EA-funded academia (CSET)](https://www.eagrantsdatabase.org/?q=Center+for+Security+and+Emerging+Technology), EA philanthropy (Longview), and another EA-funded research institute ([Forecasting Research Institute](https://forecastingresearch.org/transparency)) before taking up his current role at the ostensibly independent Guidelight.
+
+## The web of "independence"
+
+Hedley's trajectory is not atypical, and many of these organizations are staffed by former employees of AI companies, EA charities, or other groups funded by EA. For a separate project, I've been putting together some of these relationships as they relate to academic research. For this blog post, I thought I'd put together a little visualization of the connections between AI firms, effective altruism charities, and the ostensibly independent groups positioning themselves to oversee and evaluate AI companies. This is by no means exhaustive, and you should be able to hover over and trace back the connections to primary sourcing. I'd recommend viewing this on desktop, and you can <a href="/graphics/aef-funding.html" target="_blank" rel="noopener noreferrer">open it in its own tab</a> to dig in deeply.[^ai-visualization] Apologies to mobile users, this is just inherently messy. Come back when you're done, and there's a little bit at the end to wrap things up.
+
+<InteractiveGraph
+  src="/graphics/aef-funding.html"
+  title="Interactive funding and personnel connections of AI Evaluator Forum members"
+  width={680}
+  height={2466}
+  resizeEvent="aef-funding-resize"
+  wide
+  matchSiteTheme
+/>
+
+## Simplifying connections
+
+So are they independent? The mess above is rich, but simplicity in some ways shows us more. We can simmer down the mess of things to look instead at connections between billionaires, companies, charities, and the ostensibly independent evaluator organizations:
+
+<InteractiveGraph
+  src="/graphics/aef-funding-summary.html"
+  title="Simplified interactive overview of connections between billionaires, AI companies, charities, and evaluators"
+  width={340}
+  height={756}
+  resizeEvent="aef-funding-resize"
+  wide
+  matchSiteTheme
+/>
+
+The pattern is simple. Billionaires invest in AI companies, and they fund charities. Those charities spool up organizations claiming to be independent evaluators. Staff members move freely between the companies, charities, and evaluator organizations. This is what the data show us, but what does it mean for the notion of independence?
+
+## What does independent AI evaluation really mean?
+
+Each of these AI firms has its own internal teams tasked with overseeing and evaluating its products' functionality and considering safety, ethics, and legal compliance. The argument for embedded evaluators, per the AI Evaluator Forum's argument, is a need not just for _someone_ to oversee and evaluate AI products, but for that _someone_ to be independent. Indeed, the AI Evaluator Forum itself [derives justification for its existence](https://aievaluatorforum.org/about/mission#:~:text=Why%20We%20Exist) on the premise that the member organizations are themselves able to independently improve evaluation of AI products.
+
+Independence here is not something one self-asserts, nor is it something that can be measured in any absolute sense. Ultimately, independence is a matter of whether a [reasonable external observer](https://metr.org/coi-policy.pdf#page=2) would perceive the evaluator as free from undue influence and bias. Don't take my word for it, here's METR's description:
+
+> Write down the full details of any potential conflict(s) of staff working on the risk assessment,
+> and how those staff contributed. If we published that in full, would a reasonable person not
+> affiliated with METR have materially less trust in the assessment?
+
+So is that the case here? Let's take a step outside of AI for a moment. How would we feel if the companies were BP and Shell, the charities were called something like "Carboniferous Giving", and the evaluator organizations were called "Cleaner Futures"? [What about tobacco?](https://www.who.int/en/news-room/detail/28-09-2017-who-statement-on-philip-morris-funded-foundation-for-a-smoke-free-world) [Pharmaceuticals?](https://www.cochrane.org/evidence/MR000033_industry-sponsorship-and-research-outcome) Or, as the origin suggests, nuclear technology? Does a mere 501(c)(3) sitting between the evaluators and the organizations they're evaluating sever any meaningful influence? Would these higher-order conflicts not lead to "materially less trust in the assessment?"
+
+I'm guessing my replies will be filled with people telling me that some of these billionaires have transferred their stakes to [charitable vehicles](https://www.forbes.com.au/news/billionaires/this-billionaire-couple-has-a-plan-to-give-away-a-20-billion-facebook-fortune/). Alternatively, we'll hear stories of how those former OpenAI or Anthropic employees have sold their shares, changed their tune, or seen the light. The point isn't about individual actions or intentions but the structure above. It is also not just about the reality of influence but the perception and legitimacy of independence.
+
+The question we have to ask is whether we can expect the public to trust it as sufficiently independent to provide meaningful oversight. Is it legitimate, or have they simply manufactured the appearance of independence?
+
+[^ai-visualization]: I'm in the midst of job applications, so I used AI extensively to help put together this visualization. Any errors are honest mistakes; please let me know if you spot one. If you're curious about how I decide when and where to use AI, I've written about it [here](https://www.nature.com/articles/d41586-025-01839-w).

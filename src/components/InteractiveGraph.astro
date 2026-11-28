@@ -1,0 +1,201 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  /** Dimensions of the graph at its minimum SVG width, before its resize event. */
+  width: number;
+  height: number;
+  resizeEvent: string;
+  wide?: boolean;
+  matchSiteTheme?: boolean;
+}
+
+const {
+  src,
+  title,
+  width,
+  height,
+  resizeEvent,
+  wide = false,
+  matchSiteTheme = false,
+} = Astro.props;
+---
+
+<interactive-graph
+  data-resize-event={resizeEvent}
+  data-wide={wide || undefined}
+  data-match-site-theme={matchSiteTheme || undefined}
+  style={`--graph-height: ${height}px`}
+>
+  <iframe src={src} title={title} width={width} height={height}></iframe>
+  <a href={src} target="_blank" rel="noopener noreferrer">Open interactive graph</a>
+</interactive-graph>
+
+<style>
+  interactive-graph {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-block: 1.5rem;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: var(--graph-height);
+    border: 0;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  @media (min-width: 960px) {
+    interactive-graph[data-wide] {
+      width: min(80rem, calc(100vw - 4rem));
+      margin-inline: calc((100% - min(80rem, calc(100vw - 4rem))) / 2);
+    }
+  }
+</style>
+
+<script>
+  class InteractiveGraph extends HTMLElement {
+    private frame: HTMLIFrameElement | null = null;
+    private themeObserver: MutationObserver | null = null;
+
+    private syncTheme = () => {
+      if (this.dataset.matchSiteTheme !== 'true') return;
+      const doc = this.frame?.contentDocument;
+      if (!doc?.head) return;
+
+      const theme = document.documentElement.dataset.theme ?? 'light';
+      const colors = getComputedStyle(this);
+      const root = doc.documentElement;
+      root.dataset.blogTheme = theme;
+      root.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+      for (const token of ['bg', 'bg-elevated', 'ink', 'ink-muted', 'line', 'accent']) {
+        root.style.setProperty(`--blog-${token}`, colors.getPropertyValue(`--${token}`));
+      }
+
+      if (doc.querySelector('style[data-blog-graph-theme]')) return;
+      const style = doc.createElement('style');
+      style.dataset.blogGraphTheme = '';
+      // Adapt presentation in the embed while leaving the exported graph untouched.
+      style.textContent = `
+        :root { background: var(--blog-bg); }
+        body { background: transparent; }
+        .connection text { stroke: var(--blog-bg); }
+        :root[data-blog-theme="night"] { color: var(--blog-ink); }
+        [data-blog-theme="night"] .node rect {
+          fill: var(--blog-bg-elevated); stroke: var(--blog-line);
+        }
+        [data-blog-theme="night"] .node text,
+        [data-blog-theme="night"] .connection text { fill: var(--blog-ink); }
+        [data-blog-theme="night"] .node .note,
+        [data-blog-theme="night"] .column-heading { fill: var(--blog-ink-muted); }
+        [data-blog-theme="night"] .muted { color: var(--blog-ink-muted); }
+        [data-blog-theme="night"] #filters,
+        [data-blog-theme="night"] #clear,
+        [data-blog-theme="night"] #close,
+        [data-blog-theme="night"] #details { border-color: var(--blog-line); }
+        [data-blog-theme="night"] #clear,
+        [data-blog-theme="night"] #close,
+        [data-blog-theme="night"] #details {
+          background: var(--blog-bg-elevated); color: var(--blog-ink);
+        }
+        [data-blog-theme="night"] #filters button { color: var(--blog-ink-muted); }
+        [data-blog-theme="night"] #filters button[aria-pressed="true"] {
+          background: var(--blog-ink); color: var(--blog-bg);
+        }
+        [data-blog-theme="night"] a { color: var(--blog-accent); }
+        [data-blog-theme="night"] .edge-button { border-color: var(--blog-line); }
+        [data-blog-theme="night"] .node:hover rect,
+        [data-blog-theme="night"] .node:focus-visible rect,
+        [data-blog-theme="night"] .node[aria-pressed="true"] rect {
+          stroke: var(--blog-ink);
+        }
+      `;
+      doc.head.append(style);
+    };
+
+    private setHeight = (height: unknown) => {
+      if (
+        !this.frame ||
+        typeof height !== 'number' ||
+        !Number.isFinite(height) ||
+        height <= 0 ||
+        height > 100_000
+      )
+        return false;
+
+      this.frame.style.height = `${Math.ceil(height)}px`;
+      return true;
+    };
+
+    private onMessage = (event: MessageEvent) => {
+      const frame = this.frame;
+      if (
+        !frame ||
+        event.origin !== window.location.origin ||
+        event.source !== frame.contentWindow
+      )
+        return;
+
+      const data = event.data;
+      if (!data || data.type !== this.dataset.resizeEvent) return;
+
+      if (this.setHeight(data.height)) {
+        // scrollHeight can include the old iframe viewport after the SVG shrinks.
+        // Measure the body too so resizing a wide graph does not leave blank space.
+        this.onLoad();
+      }
+    };
+
+    private onLoad = () => {
+      // A cached iframe can post its first height before this component upgrades.
+      // Measure its content once on load as a fallback; later updates use messages.
+      try {
+        this.syncTheme();
+        // The parent supplies the document's full height; keep scrolling inside
+        // the graph's own horizontal viewport, without an extra iframe scrollbar.
+        this.frame?.contentDocument?.documentElement?.style.setProperty(
+          'overflow-y',
+          'hidden',
+        );
+        this.setHeight(this.frame?.contentDocument?.body?.getBoundingClientRect().height);
+      } catch {
+        // Only same-origin documents can be measured.
+      }
+    };
+
+    connectedCallback() {
+      this.frame = this.querySelector('iframe');
+      if (!this.frame) return;
+      window.addEventListener('message', this.onMessage);
+      this.frame.addEventListener('load', this.onLoad);
+      if (this.dataset.matchSiteTheme === 'true') {
+        this.themeObserver = new MutationObserver(this.onLoad);
+        this.themeObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme'],
+        });
+      }
+      this.onLoad();
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener('message', this.onMessage);
+      this.frame?.removeEventListener('load', this.onLoad);
+      this.themeObserver?.disconnect();
+      this.themeObserver = null;
+      this.frame = null;
+    }
+  }
+
+  if (!customElements.get('interactive-graph')) {
+    customElements.define('interactive-graph', InteractiveGraph);
+  }
+</script>

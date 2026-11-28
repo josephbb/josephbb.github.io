@@ -620,6 +620,22 @@ html[data-theme='night'] .hero__portrait {
     padding-top: 0.15rem;
     scrollbar-width: thin;
   }
+
+  .post-layout:has(interactive-graph[data-wide]) .prose {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .post-layout:has(interactive-graph[data-wide])
+    .prose
+    > :not(interactive-graph[data-wide]) {
+    max-width: var(--measure);
+  }
+
+  .post-layout:has(interactive-graph[data-wide]) .post-toc {
+    grid-row: 1;
+    position: static;
+  }
 }
 
 .post-toc {

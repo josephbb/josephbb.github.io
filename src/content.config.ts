@@ -24,7 +24,22 @@ const blog = defineCollection({
     /** Optional caption shown under the feature image. */
     image_caption: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    /** Hide the contents sidebar for posts that need room for wide graphics. */
+    show_toc: z.boolean().default(true),
   }),
+});
+
+// Drafts are available to the local dev server, never to production builds.
+const blogDrafts = defineCollection({
+  loader: import.meta.env.DEV
+    ? glob({ pattern: '**/*.{md,mdx}', base: './drafts/blog' })
+    : {
+        name: 'exclude-blog-drafts',
+        load: async ({ store }) => {
+          store.clear();
+        },
+      },
+  schema: blog.schema,
 });
 
 const themes = defineCollection({
@@ -36,4 +51,4 @@ const themes = defineCollection({
   }),
 });
 
-export const collections = { news, blog, themes };
+export const collections = { news, blog, blogDrafts, themes };

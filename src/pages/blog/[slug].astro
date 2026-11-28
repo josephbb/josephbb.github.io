@@ -5,8 +5,10 @@ import { getCollection, render } from 'astro:content';
 import { formatDate, dateAttr } from '../../lib/dates';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
+  const published = await getCollection('blog');
+  const drafts = import.meta.env.DEV ? await getCollection('blogDrafts') : [];
+  const posts = new Map([...published, ...drafts].map((post) => [post.id, post]));
+  return [...posts.values()].map((post) => ({
     params: { slug: post.id },
     props: { post },
   }));
@@ -16,12 +18,9 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter(
   (h) =>
-    h.depth >= 2 &&
-    h.depth <= 3 &&
-    h.slug !== 'contents' &&
-    h.slug !== 'refs-and-notes',
+    h.depth >= 2 && h.depth <= 3 && h.slug !== 'contents' && h.slug !== 'refs-and-notes',
 );
-const showToc = tocHeadings.length >= 2;
+const showToc = post.data.show_toc && tocHeadings.length >= 2;
 ---
 
 <BaseLayout
@@ -44,19 +43,14 @@ const showToc = tocHeadings.length >= 2;
         </time>
       </p>
       <h1 class="page-title">{post.data.title}</h1>
-      {post.data.description ? (
-        <p class="page-lede">{post.data.description}</p>
-      ) : null}
+      {post.data.description ? <p class="page-lede">{post.data.description}</p> : null}
     </header>
     {showToc && <PostTOC headings={tocHeadings} />}
     <div class="prose">
       {
         post.data.image && (
           <figure class="post-feature">
-            <img
-              src={post.data.image}
-              alt={post.data.image_caption ?? ''}
-            />
+            <img src={post.data.image} alt={post.data.image_caption ?? ''} />
             {post.data.image_caption ? (
               <figcaption class="post-feature__caption">
                 {post.data.image_caption}
@@ -72,7 +66,12 @@ const showToc = tocHeadings.length >= 2;
     <a href="/blog/">← Back to blog</a>
   </p>
 
-  <dialog id="expanded-image" class="img-lightbox" data-img-lightbox aria-label="Expanded image">
+  <dialog
+    id="expanded-image"
+    class="img-lightbox"
+    data-img-lightbox
+    aria-label="Expanded image"
+  >
     <form method="dialog">
       <button type="submit" class="img-lightbox__close">Close</button>
     </form>
@@ -119,12 +118,17 @@ const showToc = tocHeadings.length >= 2;
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'figure-zoom';
-      button.setAttribute('aria-label', img.alt ? `Enlarge image: ${img.alt}` : 'Enlarge image');
+      button.setAttribute(
+        'aria-label',
+        img.alt ? `Enlarge image: ${img.alt}` : 'Enlarge image',
+      );
       button.setAttribute('aria-haspopup', 'dialog');
       button.setAttribute('aria-controls', dialog.id);
       img.replaceWith(button);
       button.append(img);
-      button.addEventListener('click', () => openLightbox(button, img.currentSrc || img.src, img.alt));
+      button.addEventListener('click', () =>
+        openLightbox(button, img.currentSrc || img.src, img.alt),
+      );
     });
 
     // Text links that open an image in the same lightbox:
