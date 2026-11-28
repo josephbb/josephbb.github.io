@@ -231,6 +231,32 @@
     });
     parent.append(document.createTextNode(')'));
   }
+  function affiliationHeading(memberLabel, sourceLabel, directCompany) {
+    return `${memberLabel}: ${directCompany ? 'personnel affiliations with' : 'indirect affiliation links involving'} ${sourceLabel}`;
+  }
+  function affiliationPaths(person, sourceId, sourceLabel = sourceId) {
+    const canonical = name => name === 'SFF' ? 'Jaan Tallinn' : name === 'Open Philanthropy' ? 'Coefficient Giving' : name;
+    const paths = [];
+    for (const connection of person.connections) {
+      const role = connection.role || 'affiliation';
+      if (canonical(connection.name) === sourceId) {
+        paths.push(connection.kind === 'grant' ? `named grant from ${sourceLabel}` : `${role} at ${connection.name}`);
+        continue;
+      }
+      const funding = (connection.fundingSources || []).filter(f => {
+        if (canonical(f.label) !== sourceId) return false;
+        const sff = f.label === 'SFF' || (f.url || '').includes('survivalandflourishing.fund');
+        return sourceLabel === 'Survival and Flourishing Fund' ? sff : sourceId === 'Jaan Tallinn' && sourceLabel === 'Jaan Tallinn' ? !sff : true;
+      });
+      if (!funding.length) continue;
+      const routes = [...new Set(funding.map(f => {
+        const sff = f.label === 'SFF' || (f.url || '').includes('survivalandflourishing.fund');
+        return sff ? f.label === 'SFF' || sourceLabel === 'Survival and Flourishing Fund' ? 'SFF' : `${f.label} via SFF` : f.label;
+      }))];
+      paths.push(`${role} at ${connection.name}; ${connection.name} funding from ${routes.join(' / ')}`);
+    }
+    return [...new Set(paths)];
+  }
   function personnelRows(memberId, filterFunder) {
     if (mode === 'funding') return;
     for (const person of data.people.filter(p => p.member === memberId)) {
@@ -240,6 +266,10 @@
       groups.forEach((group, i) => {
         if (i) row.append(document.createTextNode('; '));
         row.append(document.createTextNode(sourceNodes.get(group.id).label));
+        if (filterFunder) {
+          const paths = affiliationPaths(person, group.id, sourceNodes.get(group.id).label);
+          row.append(document.createTextNode(` — ${person.role} at ${members.get(memberId).label}; ${paths.join('; ')}`));
+        }
         numberedSources(row, group.sources);
       }); body.append(row);
     }
@@ -247,7 +277,7 @@
   function openEdge(edge, trigger) {
     select('edge', edge.id);
     const member = targetNode(edge), funder = sourceNodes.get(edge.funder);
-    show(`${funder.label} → ${member.label}`, trigger);
+    show(edge.kind === 'personnel' && edge.member ? affiliationHeading(member.label, funder.label, edge.sourceType === 'company') : `${funder.label} → ${member.label}`, trigger);
     if (edge.targetType === 'funder') {
       const row = html('p', edge.label, 'compact-row');
       numberedSources(row, edge.sources); body.append(row);
@@ -268,7 +298,11 @@
       paragraph(`${edge.grantmakerAtTime} → ${edge.recipientAtTime}.`, 'muted');
       return;
     }
-    if (edge.kind === 'personnel') { personnelRows(edge.member, edge.funder); return; }
+    if (edge.kind === 'personnel') {
+      personnelRows(edge.member, edge.funder);
+      if (edge.sourceType !== 'company') paragraph('Funding and employment dates have not been checked for overlap.', 'muted');
+      return;
+    }
     paragraph(edge.amount === null ? edgeLabel(edge) : dollars(edge.amount), 'amount');
     if (edge.kind === 'personnel') paragraph('Personnel connection via a funded organization. This arrow does not represent a grant to this member.');
     else paragraph(edge.records.length ? `${edge.records.length} recorded grant${edge.records.length === 1 ? '' : 's'}.` : 'Funding amount unavailable in this snapshot.', 'muted');
