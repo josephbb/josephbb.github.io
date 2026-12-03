@@ -772,6 +772,72 @@ html[data-theme='night'] .hero__portrait {
   margin-bottom: var(--space-3);
 }
 
+/* Fold-outs that sit on one line and read as links rather than boxes. */
+.prose .fold-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.prose .fold-row details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.prose .fold-row details[open] {
+  flex-basis: 100%;
+}
+
+.prose .fold-row summary {
+  list-style: none;
+  color: var(--accent);
+}
+
+.prose .fold-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose .fold-row summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 0.35em;
+  transition: transform 0.15s;
+}
+
+.prose .fold-row details[open] > summary {
+  margin-bottom: var(--space-2);
+}
+
+.prose .fold-row details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose .fold-row details > :not(summary) {
+  margin: 0;
+  padding: 0 0 var(--space-3) var(--space-3);
+  border-left: 2px solid var(--accent-soft);
+}
+
+.prose .fold-row details > ul {
+  padding-left: calc(var(--space-3) + 1.2rem);
+}
+
+/* Set-off hypotheticals, kept distinct from blockquoted sources. */
+.prose .scenario {
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.prose .scenario > :last-child {
+  margin-bottom: 0;
+}
+
 .prose pre.astro-code {
   margin: var(--space-3) 0 0;
   padding: var(--space-3);

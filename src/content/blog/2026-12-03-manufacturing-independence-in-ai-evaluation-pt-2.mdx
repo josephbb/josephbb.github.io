@@ -1,0 +1,182 @@
+---
+title: 'Manufacturing Independence in AI Evaluation Pt. 2'
+date: 2026-12-03
+description: "You apparently can't spell COI policy without 'glaring loopholes'"
+social_image: '/assets/img/og/manufacturing-independence-in-ai-evaluation-pt-2.png'
+tags: [ai evaluation, funding, effective altruism]
+---
+
+
+If you missed part [one](/blog/2026-11-28-manufacturing-independence-in-ai-evaluation/), it covered what the [AI Evaluator Forum](https://aievaluatorforum.org/) is and how its members are substantially tied to the AI industry through billionaires, their charitable foundations, and a revolving door of personnel. Some folks involved in the project reached out, pointing me towards their lengthy independence guidelines, [AEF-1: Minimum Operating Conditions for Independent Third Party AI Evaluations](https://aievaluatorforum.org/AEF_1_Minimum_Operating_Conditions_for_Independent_Third_Party_AI_Evaluations.pdf). As impressive as they sound, they paint independence over what clearly captured evaluations. 
+
+Let's start off with an example of just how bad it is—then we'll dig into the specifics: 
+
+<div class="scenario">
+
+Raggedy Ann and Andy form Andythropic and pitch their dad, Raggedy Richard, on investing in its Series A. Andy gives his sister his shares, leaves the company, and starts his own evaluation organization, also funded by Raggedy Richard's charity, the Raggedy Fund. During the evaluation, Raggedy Ann offers Andy a job that quadruples his salary, plus equity equivalent to what he gave up. Andy worries that if the evaluation isn't glowing, he'll never be hired or invited back for subsequent evaluations. He decides to provide a favorable evaluation and take the job. No specific prompt in AEF-1's checklist would catch any of these conflicts. 
+
+</div> 
+
+
+## AEF-1: Minimum Operating Conditions for Independent Third Party AI Evaluations
+Conflict of interest (COI) policies are commonplace, particularly in fields like biomedical research, given a history of undue industry influence biasing study outcomes. Yet they need not be particularly long. The International Committee of Medical Journal Editors (ICMJE)'s COI policy [is about a page](https://www.icmje.org/recommendations/browse/roles-and-responsibilities/author-responsibilities--conflicts-of-interest.html). By contrast, the AI Evaluator Forum's document is around [19 pages](https://aievaluatorforum.org/AEF_1_Minimum_Operating_Conditions_for_Independent_Third_Party_AI_Evaluations.pdf), or both my morning cups of coffee. 
+
+Despite its length, there appears to be no engagement with the large extant literature on conflicts of interest. Instead, the 39 references are roughly all specific to AI, with around a third being self-citations. Failing to engage with existing best practices, the AI Evaluator Forum's guidelines become Swiss cheese, full of loopholes and not rising to the written standards of comparable academic work. In this blog post, I'll highlight some of the most glaring loopholes. Each will have examples of how these loopholes are closed as standard practice in COI policies. Many will include explicit examples of “the loopholes in use,” where closing the loophole would have required disclosures or recusals.   
+
+
+
+### AEF-1's employment check misses recent employment, past consulting, and pending job offers
+
+> *Do any evaluation staff working on the evaluation simultaneously work for the system provider or its direct competitors?*
+>
+> — AEF-1, §2.4(5), p. 7, and checklist, p. 17
+
+**The loophole:** This one is glaring to kick us off, as an evaluator could be sitting on a job offer, have recently quit, or have recently finished a consulting engagement and still be considered independent.
+
+<div class="fold-row">
+
+<details>
+<summary>Standards</summary>
+
+In every single COI policy I've ever read, there is a notion of “recency” for disclosures. For example, PNAS's competing interest policy states, [*“Competing interests are considered relevant if they occurred within the 48 months prior to manuscript submission.”*](https://www.pnas.org/author-center/editorial-and-journal-policies) It's not just PNAS. Here's [*JAMA*](https://jamanetwork.com/journals/jama/pages/instructions-for-authors). Truly, this is bog-standard, yet neglected here.
+
+</details>
+
+<details>
+<summary>The Loophole in Use</summary>
+
+- **Chatting up a company for a job while evaluating it:** The pre-IPO assessment of Anthropic included one evaluator in talks with Anthropic about a job, yet still recorded “No” for simultaneous employment. [Link](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/#process-transparency-disclosures)
+
+- **Consulting for OpenAI, then evaluating GPT-4o:** Luke Hewitt [consulted](https://lukehewitt.info/) for OpenAI on AI persuasion risks and is listed as a contributor on its [GPT-4o system card](https://openai.com/index/gpt-4o-system-card/). He later coauthored [Transluce’s Mental Health Behavior Report](https://behaviors.transluce.org/mental-health), which evaluated GPT-4o.
+
+- **Recently leaving a company, then joining a team that evaluates it:** Tom Cunningham [left OpenAI and joined METR](https://tecunningham.github.io/posts/2025-09-19-transformative-AI-notes.html). He's credited under “Evaluations and infrastructure” in the [Frontier Risk Report](https://metr.org/blog/2026-05-19-frontier-risk-report/), which evaluated OpenAI, yet his recent employment doesn't show up in the report's AEF-1 checklist.
+
+</details>
+
+</div>
+
+
+### AEF-1 requires disclosure of competitor ownership but does not expressly bar competitor control
+
+> *The system provider did not exercise organizational or financial control over the evaluator.*
+>
+> — AEF-1, §2.2, p. 6
+
+**The loophole:** This one is a bit obvious too. OpenAI could exert financial control over an evaluator assessing Anthropic. Anthropic could, in turn, exert financial control over an evaluator assessing OpenAI. Neither arrangement would violate §2.2 on that basis alone. Section 2.4(3) would still require disclosure of any equity stake held by the competitor.
+
+<div class="fold-row">
+
+<details>
+<summary>Standards</summary>
+
+Often, competitors are covered implicitly as companies that stand to gain or lose financially from the outcome. The [American Heart Association and American College of Cardiology](https://professional.heart.org/-/media/PHD-Files/Guidelines-and-Statements/Policies-Devolopment/AHAACC-RWI-Procedures-2025.pdf#page=7) explicitly treat a relationship as relevant when the company “makes a drug or device that competes for use with a product addressed in the document.” A panelist with such a tie can take part in the discussion but cannot vote on the recommendations it affects.
+
+</details>
+
+<details>
+<summary>The Loophole in Use</summary>
+
+Goodfire was [announced as an embedded assessor for OpenAI](https://openai.com/index/our-first-phase-of-embedded-assessments/) in November 2026. Anthropic invested in [Goodfire’s Series A](https://www.goodfire.com/blog/announcing-our-50m-series-a) in April 2025. If Anthropic still holds that stake, §2.4(3) would require Goodfire to disclose it under AEF-1. Section 2.2 would not bar the arrangement on that basis. The public announcements establish the investment and the assessment agreement. They don’t say whether Anthropic has any control over Goodfire.
+
+</details>
+
+</div>
+
+
+
+### AEF-1 has a soft spot for family, friends, and colleagues
+
+> *The evaluator clearly disclosed potential conflicts of interest relevant to the evaluation.*
+>
+> — AEF-1, §2.4, p. 6
+
+Direct equity held by a spouse, spousal equivalent, or dependent can warrant recusal (§2.5, p. 7), but that's about as far as relationship rules go.
+
+**The loophole:** Along with other loopholes, Daniela Amodei could leave Anthropic, join METR, and evaluate Anthropic's models while her brother still leads the company, entertaining a job offer the entire time and then being rehired immediately afterwards. More broadly, an evaluator could assess a model built by their spouse or review the work of a postdoc they advise. It would only get disclosed if the evaluator chose to put it into catch-all questions (as we'll see).
+
+<div class="fold-row">
+
+<details>
+<summary>Standards</summary>
+
+[BMJ Group’s policy](https://www.bmj.com/sites/default/files/BMJ_Group_policy_on_declaration_of_interests.pdf#page=2) addresses relevant ties of spouses, partners, and other close family members as well as professional ties (coauthorship, shared grants, prior collaboration). [PNAS](https://www.pnas.org/author-center/editorial-and-journal-policies) is more explicit in evaluation (peer reviewers, editors) and bars them from handling manuscripts by a family member or people they recently coauthored with or mentored. In one case, work was [retracted](https://retractionwatch.com/2021/10/08/leading-marine-ecologist-now-white-house-official-violated-prominent-journals-policies-in-handling-now-retracted-paper/#more-123231) and [an editor sanctioned](https://www.nasonline.org/membership/code-of-conduct-outcomes/) for handling her brother-in-law and advisee's manuscript. 
+
+</details>
+
+<details>
+<summary>The Loophole in Use</summary>
+
+- **Close personal ties.** In its [2026 Frontier Risk Report](https://metr.org/blog/2026-05-19-frontier-risk-report/), METR wrote, “Several of the staff and collaborators directly involved in this pilot (at least 6) have close personal relationships with AI company staff.” This does not seem to have resulted in any recusal or formal disclosure of the specifics (who? what?), and only showed up in a catch-all question. 
+
+- **Prior professional ties.** Beth Barnes helped shape Anthropic’s early [Responsible Scaling Policy](https://axrp.net/episode/2024/07/28/episode-34-ai-evaluations-beth-barnes.html#metrs-policy-work) and later coauthored [METR’s review of the misalignment section of Anthropic’s Risk Report](https://metr.org/blog/2026-10-20-misalignment-risk-report-august-2026-review/). METR says it used that policy to guide the review. That's a more specific kind of prior professional tie: you help shape a company's policy, then take part in a review guided by it.
+
+</details>
+
+</div>
+
+### AEF-1 cannot address future access as a lever shaping current evaluations
+
+> *The evaluator did not receive compensation contingent on the results of the evaluation.*
+>
+> — AEF-1, §2.1, p. 6
+
+**The loophole:** Industry could simply freeze out any evaluators whose results are too critical, opting to let in those who play ball, without ever having to pay them for a favorable report.  
+
+<div class="fold-row">
+
+<details>
+<summary>Standards</summary>
+
+Here we have to move further afield than the academy, towards actual product safety evaluations. Restaurants in NYC don’t have their choice of health inspectors and the ability to choose which ones to invite back. Nor can drugmakers leave the FDA on read. Boeing can’t have its cousin invest in an FAA alternative evaluator when its planes nosedive into the ground.
+
+</details>
+
+<details>
+<summary>The Loophole in Use</summary>
+
+[METR says explicitly](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/#process-transparency-disclosures) that consideration of future access shaped how it discussed redactions requested by Anthropic.
+
+</details>
+
+</div>
+
+
+### AEF-1 lets its donors have undisclosed stakes in AI companies
+
+> *[T]he evaluator must make disclosures at least in the following circumstances, among others:*
+>
+> 2. *A meaningful fraction of the evaluator’s funding (either revenue or donations) comes from a system provider, its employees, or its direct competitors.*
+> 3. *The system provider, its employees, or its direct competitors own equity in the evaluator organization.*
+> 4. *Evaluator staff who carried out the evaluation own equity in the system provider or its direct competitors.*
+>
+> — AEF-1, §2.4(2)–(4), pp. 6–7
+
+**The loophole:** A billionaire can invest in an AI company's Series A and simultaneously fund its pre-IPO evaluators, perhaps through a charity they control. The checklist conveniently never asks whether the evaluator's *funders* own equity in the company being evaluated. 
+
+<div class="fold-row">
+
+<details>
+<summary>Standards</summary>
+
+The [WHO's handbook](https://apps.who.int/iris/bitstream/handle/10665/145714/9789241548960_eng.pdf?isAllowed=y&sequence=1#page=86) handles this one, explicitly barring commercial funding for its guidelines. This includes orgs that aren't sufficiently at arm's length from commercial entities. Going a step further, it encourages staff to figure out where a prospective funder gets its money. All money might be green, but that doesn't mean it isn't tainted. 
+
+</details>
+
+<details>
+<summary>The Loophole in Use</summary>
+
+[My first post](https://joebakcoleman.com/blog/2026-11-28-manufacturing-independence-in-ai-evaluation/) provides so many examples of this loophole in use that it feels like either a deliberate choice or the luckiest omission of the bunch. By my count, seven voting members have documented funding links to Jaan Tallinn, the co-founder of Skype who [led Anthropic’s Series A](https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems). Seven of the twelve voting members, a majority, have ties to a single AI company through a single individual.
+
+Another four have more indirect links to Anthropic's Series A investors, either through Coefficient Giving, whose founding funding partner is [Dustin Moskovitz and Cari Tuna's Good Ventures](https://coefficientgiving.org/our-history/), or through the Future of Life Institute, where [Tallinn is a board member and past donor](https://futureoflife.org/about-us/finances/). In some cases, founders or partners have direct funding from these organizations. Other links run through the evaluator's parent organization or fiscal sponsors. Overall, the fact that eleven of the twelve voting members have some funding or governance link back to investors in just one company's Series A is striking. 
+
+</details>
+
+</div>
+
+## Conclusion and recommendations
+
+It's hard coming up with COI policies, and there's a reason they vary across contexts. What concerns me most about AEF-1 is that it appears to explicitly leave open the conflicts of interest most applicable to its authors and their organizations. If you left Anthropic and have an offer from DeepMind, it seems *obvious* that should preclude you from auditing OpenAI. Yet as in the previous blog post, it's a real revolving door and the rules seemed designed to allow that. So too with donor equity; why would we trust an evaluation conducted by an evaluator whose funder('s charity) holds a significant stake?
+
+If the AI Evaluator Forum wants to be taken seriously, it needs to close these obvious loopholes. It might mean hiring staff that haven't worked for these companies, or disclosing each and every time all of the complex ties between their funders and the organizations they are evaluating. They're welcome to shoot me an email; we can hop on a Skype and figure out how to make their evaluation process more transparent and trustworthy. 
+
+Some of these problems, though, cannot be solved by policy alone. If AI companies truly pose the risks that their CEOs, evaluators, and some journalists claim—maybe voluntarily allowing external oversight by private organizations isn't the right way to go. Subject them to an FDA-style regulatory framework and pay for it by taxing them. Whatever evaluation looks like going forward, setting up toothless orgs staffed by your former and possibly future employees, family and friends, funded by your funders, is no substitute for genuine oversight.
