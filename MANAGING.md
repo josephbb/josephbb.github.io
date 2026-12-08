@@ -124,6 +124,10 @@ title: Optional title # rarely needed; body Markdown is the main text
 **Folder:** `src/content/blog/`  
 **Section on site:** Blog (`/blog/`)
 
+Set `blog_under_maintenance` in `src/data/site.yaml` to `true` to pause the blog.
+Post links then lead to the maintenance notice. Set it to `false` and deploy to
+restore the posts, navigation link, RSS entries, and sitemap listings.
+
 Frontmatter:
 
 ```markdown
