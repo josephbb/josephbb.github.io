@@ -2,45 +2,36 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatDate, dateAttr } from '../../lib/dates';
-import { getSite } from '../../lib/site';
 
-const { blog_under_maintenance: underMaintenance } = getSite();
-const title = underMaintenance ? 'Blog under maintenance' : 'Blog';
-const description = underMaintenance
-  ? 'Blog posts are temporarily unavailable.'
-  : 'Joe Bak-Coleman’s notes on collective behavior, statistics, and technology.';
-const posts = (underMaintenance ? [] : await getCollection('blog')).sort(
+const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 ---
 
-<BaseLayout title={title} description={description}>
-  <h1 class="page-title">{title}</h1>
-  {
-    underMaintenance ? (
-      <p class="page-lede">
-        Read my <a href="/writing/">essays and commentary</a>.
-      </p>
-    ) : (
-      <ul class="post-list">
-        {posts.map((post) => (
-          <li class="post-item">
-            <p class="post-item__date">
-              <time datetime={dateAttr(post.data.date)}>
-                {formatDate(post.data.date, {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-            </p>
-            <h2>
-              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-            </h2>
-            <p class="mute">{post.data.description}</p>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+<BaseLayout
+  title="Blog"
+  description="Joe Bak-Coleman’s notes on collective behavior, statistics, and technology."
+>
+  <h1 class="page-title">Blog</h1>
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <li class="post-item">
+          <p class="post-item__date">
+            <time datetime={dateAttr(post.data.date)}>
+              {formatDate(post.data.date, {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </time>
+          </p>
+          <h2>
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </h2>
+          <p class="mute">{post.data.description}</p>
+        </li>
+      ))
+    }
+  </ul>
 </BaseLayout>

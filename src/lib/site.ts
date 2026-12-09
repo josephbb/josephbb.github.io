@@ -5,7 +5,6 @@ import yaml from 'yaml';
 export type SiteConfig = {
   name: string;
   short_name: string;
-  blog_under_maintenance: boolean;
   tagline: string;
   subtitle: string;
   location: string;

@@ -12,7 +12,7 @@ function plainText(markdown: string) {
 
 export async function GET(context: { site?: URL }) {
   const site = getSite();
-  const blog = site.blog_under_maintenance ? [] : await getCollection('blog');
+  const blog = await getCollection('blog');
   const news = await getCollection('news');
 
   const blogItems = blog.map((post) => ({
