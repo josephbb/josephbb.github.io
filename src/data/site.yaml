@@ -1,6 +1,8 @@
 name: Joe Bak-Coleman
 short_name: Joe Bak-Coleman
-tagline: Collective behavior from fish to fascists.
+tagline: |-
+  Collective behavior
+  from fish to fascists.
 subtitle: Collective Behavior, Computational Social Science, Metascience, Statistics.
 location: Queens, NY
 title: Research Scientist
@@ -35,10 +37,9 @@ education:
   - degree: B.S. Neuroscience
     year: 2011
     school: Bowling Green State University
-bio_short: >
-  I’m a computational social scientist whose research explores how collectives
-  make decisions in the face of uncertainty, focusing on the impact of digital
-  technologies on collective behavior.
+bio_short: >-
+  I study how groups make decisions under uncertainty, from fish navigating
+  currents to people online and the scientists who study them.
 bio: |
   I’m a computational social scientist whose research explores how collectives
   make decisions in the face of uncertainty, focusing on the impact of digital

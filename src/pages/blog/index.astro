@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatDate, dateAttr } from '../../lib/dates';
 
-const posts = (await getCollection('blog')).sort(
+const [latest, ...earlierPosts] = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 ---
@@ -12,10 +12,39 @@ const posts = (await getCollection('blog')).sort(
   title="Blog"
   description="Joe Bak-Coleman’s notes on collective behavior, statistics, and technology."
 >
-  <h1 class="page-title">Blog</h1>
+  <header class="archive-head">
+    <div>
+      <h1 class="page-title">Blog</h1>
+      <p>Notes on collective behavior, statistics, and technology.</p>
+    </div>
+    <a href="/rss.xml">News &amp; blog RSS</a>
+  </header>
+  {
+    latest && (
+      <article
+        class:list={['blog-lead', latest.data.listing_art && 'blog-lead--illustrated']}
+      >
+        <div>
+          <time class="post-item__date" datetime={dateAttr(latest.data.date)}>
+            {formatDate(latest.data.date)}
+          </time>
+          <h2>
+            <a href={`/blog/${latest.id}/`}>{latest.data.title}</a>
+          </h2>
+          <p>{latest.data.description}</p>
+        </div>
+        {latest.data.listing_art && (
+          <figure>
+            <img src={latest.data.listing_art.src} alt={latest.data.listing_art.alt} />
+            <figcaption>{latest.data.listing_art.credit}</figcaption>
+          </figure>
+        )}
+      </article>
+    )
+  }
   <ul class="post-list">
     {
-      posts.map((post) => (
+      earlierPosts.map((post) => (
         <li class="post-item">
           <p class="post-item__date">
             <time datetime={dateAttr(post.data.date)}>
@@ -26,10 +55,12 @@ const posts = (await getCollection('blog')).sort(
               })}
             </time>
           </p>
-          <h2>
-            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-          </h2>
-          <p class="mute">{post.data.description}</p>
+          <div>
+            <h2>
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            </h2>
+            <p class="mute">{post.data.description}</p>
+          </div>
         </li>
       ))
     }

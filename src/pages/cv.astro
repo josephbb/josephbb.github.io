@@ -8,47 +8,53 @@ const socials = getSocials();
 ---
 
 <BaseLayout title="CV" description={`Curriculum vitae for ${site.name}.`}>
-  <h1 class="page-title">Curriculum vitae</h1>
-  <p class="page-lede">
-    Download the PDF below, or browse a short summary of current affiliations and
-    education.
-  </p>
-
-  <div class="cv-panel">
-    <p>
-      <strong>{site.name}</strong><br />
-      {site.title}, {site.affiliation}<br />
-      Based in {site.location}
-    </p>
-    <div class="actions">
-      <a class="button" href={socials.cv_pdf}>Download PDF</a>
+  <header class="archive-head">
+    <div>
+      <h1 class="page-title">Curriculum vitae</h1>
+      <p>{site.name} · {site.location}</p>
     </div>
+    <a class="button" href={socials.cv_pdf}>Download CV (PDF)</a>
+  </header>
 
-    <h3 style="margin-top: 1.5rem">Current affiliations</h3>
-    <ul>
-      {
-        site.affiliations
-          .filter((a) => a.current)
-          .map((a) => (
+  <div class="cv-columns">
+    <section aria-labelledby="affiliations">
+      <h2 id="affiliations">Current affiliations</h2>
+      <ul class="cv-entries">
+        {
+          site.affiliations
+            .filter((a) => a.current)
+            .map((a) => (
+              <li>
+                <>
+                  <p>{a.role}</p>
+                  <span>{a.org}</span>
+                </>
+              </li>
+            ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <ul class="cv-entries">
+        {
+          site.education.map((e) => (
             <li>
-              {a.role}, {a.org}
+              <>
+                <p>{e.degree}</p>
+                <span>
+                  {e.school} · {e.year}
+                </span>
+              </>
             </li>
           ))
-      }
-    </ul>
-
-    <h3 style="margin-top: 1.5rem">Education</h3>
-    <ul>
-      {
-        site.education.map((e) => (
-          <li>
-            {e.degree}, {e.school} ({e.year})
-          </li>
-        ))
-      }
-    </ul>
-
-    <h3 style="margin-top: 1.5rem">Profiles</h3>
-    <ProfileLinks showScholar showEmail />
+        }
+      </ul>
+    </section>
   </div>
+  <section class="cv-profiles" aria-labelledby="profiles">
+    <h2 id="profiles">Profiles</h2>
+    <ProfileLinks showScholar showEmail />
+  </section>
 </BaseLayout>

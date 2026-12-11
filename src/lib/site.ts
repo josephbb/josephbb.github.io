@@ -52,8 +52,10 @@ function loadYaml<T>(relative: string): T {
   return yaml.parse(fs.readFileSync(file, 'utf8')) as T;
 }
 
-export function getSite(): SiteConfig {
-  return loadYaml<SiteConfig>('site.yaml');
+export function getSite() {
+  const site = loadYaml<SiteConfig>('site.yaml');
+  const taglineLines = site.tagline.trim().split('\n');
+  return { ...site, tagline: taglineLines.join(' '), taglineLines };
 }
 
 export function getSocials(): SocialsConfig {

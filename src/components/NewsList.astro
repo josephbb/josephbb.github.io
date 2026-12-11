@@ -1,0 +1,37 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { formatDate, dateAttr } from '../lib/dates';
+
+interface Props {
+  items: CollectionEntry<'news'>[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="news-list">
+  {
+    items.map(async (item) => {
+      const { Content } = await render(item);
+      const headlineUrl = item.data.title && item.data.url;
+      return (
+        <li class="news-item">
+          <div class="news-item__meta">
+            <time class="news-item__date" datetime={dateAttr(item.data.date)}>
+              {item.data.date_label ?? formatDate(item.data.date)}
+            </time>
+            {item.data.type && <span class="news-item__type">{item.data.type}</span>}
+          </div>
+          <div class:list={['news-item__body', headlineUrl && 'news-item__body--linked']}>
+            {headlineUrl && (
+              <p class="news-item__title">
+                <a href={headlineUrl}>{item.data.title}</a>
+              </p>
+            )}
+            <Content />
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

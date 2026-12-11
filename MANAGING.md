@@ -47,14 +47,14 @@ Useful commands:
 
 ## How the site is structured (pages)
 
-| URL              | Purpose                                                       | Content sources                                                                 |
-| ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `/` (About)      | Portrait, name, **Now** line, bio, recent news, selected pubs | `site.yaml` (`now`), `socials.yaml`, `content/news/`, `selected.yaml` + CV pubs |
-| `/news/`         | Full news list                                                | `content/news/`                                                                 |
-| `/publications/` | All CV-listed works (Latest / Most cited)                     | `vendor/cv` + `citations.yaml` (+ optional OpenAlex)                            |
-| `/writing/`      | Essays published elsewhere                                    | `essays.yaml`                                                                   |
-| `/blog/`         | Blog posts, newest first                                      | `content/blog/`                                                                 |
-| `/cv/`           | PDF + short summary                                           | `public/cv/…`, `site.yaml`, `socials.yaml`                                      |
+| URL              | Purpose                                                  | Content sources                                                         |
+| ---------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `/`              | Research profile, news, selected publications, biography | `site.yaml`, `socials.yaml`, `content/news/`, `selected.yaml` + CV pubs |
+| `/news/`         | Chronological news archive                               | `content/news/`                                                         |
+| `/publications/` | All CV-listed works (Latest / Most cited)                | `vendor/cv` + `citations.yaml` (+ optional OpenAlex)                    |
+| `/writing/`      | Essays published elsewhere                               | `essays.yaml`                                                           |
+| `/blog/`         | Blog posts, newest first                                 | `content/blog/`                                                         |
+| `/cv/`           | PDF + short summary                                      | `public/cv/…`, `site.yaml`, `socials.yaml`                              |
 
 Nav is defined in `src/layouts/BaseLayout.astro`.
 
@@ -66,7 +66,7 @@ Nav is defined in `src/layouts/BaseLayout.astro`.
 
 ### Bio, job title, affiliations, book
 
-Edit **`src/data/site.yaml`**. Refresh the homepage **Now** line (`now` / `now_updated`) when your focus changes.
+Edit **`src/data/site.yaml`**. The homepage uses `bio_short` as its introduction. A line break in the tagline sets the italic second line.
 
 - `bio` uses a **literal** YAML block (`bio: |`) so blank lines become real paragraphs on the About page.
 - Do **not** switch `bio` back to folded style (`>`): that collapses paragraphs into one run-on block.
@@ -86,7 +86,7 @@ cv_pdf: /cv/BakColemanCV.pdf
 cv_repo: https://github.com/josephbb/CV
 ```
 
-Portrait: replace **`public/images/prof_pic.jpg`**. Keep a sensible landscape headshot; the homepage shows the full frame (no ear-clipping crop).
+The homepage displays **`public/images/prof_pic.jpg`** in a 5:4 frame on larger screens and a square on phones. When replacing the portrait, check both crops and adjust `object-position` on `.profile-portrait` to keep the face in frame.
 
 ---
 
@@ -107,13 +107,16 @@ Optional:
 
 ```yaml
 date_label: Early 2025 # shown instead of the calendar day when the exact day is fuzzy
-title: Optional title # rarely needed; body Markdown is the main text
+title: Optional title
+url: https://example.org/story # pairs with the title to display a linked headline
+type: Press # optional label shown with the date
 ```
 
 **Rules:**
 
 - Dates are treated as **UTC calendar days** (so `2025-05-01` doesn’t slip to April 30 in US timezones).
-- Newest first on About (first 6) and on `/news/`.
+- The homepage shows the two newest items. The full archive at `/news/` uses the same newest-first order.
+- Choose a type when it fits the item. The labels are `Press`, `Paper`, `Report`, `Talk`, `Appointment`, `Grant`, and `Teaching`.
 - Links, italics, etc. are normal Markdown in the body.
 - News is for career/events/coverage pointers — **not** a substitute for essays on Writing or papers on Publications.
 
@@ -140,6 +143,8 @@ Post body in Markdown / MDX…
 - Sorted **newest first**.
 - URL shape: `/blog/<filename-stem>/` (from the file id Astro assigns).
 - This is **not** branded _Of Fish and Fascists_ — that name is reserved for the book.
+
+For an illustrated blog index lead, put `src`, `alt`, and `credit` under `listing_art` in the newest post’s frontmatter.
 
 Set `show_toc: false` in a post's frontmatter to hide its contents sidebar,
 for example when the post contains a wide interactive graphic.

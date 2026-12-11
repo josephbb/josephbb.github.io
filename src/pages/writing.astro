@@ -24,11 +24,13 @@ function essayDate(iso: string) {
   title="Writing"
   description="Essays and commentary by Joe Bak-Coleman for other outlets."
 >
-  <h1 class="page-title">Writing</h1>
-  <section class="section">
-    <div class="section__head">
-      <h2>Published elsewhere</h2>
+  <header class="archive-head">
+    <div>
+      <h1 class="page-title">Writing</h1>
+      <p>Essays and commentary for other publications.</p>
     </div>
+  </header>
+  <section class="section">
     <ul class="essay-list">
       {
         essays.map((essay) => {
@@ -62,7 +64,7 @@ function essayDate(iso: string) {
                       })}
                     </time>
                   </p>
-                  <h3 class="essay-feature__title">{essay.title}</h3>
+                  <h2 class="essay-feature__title">{essay.title}</h2>
                   <p class="essay-feature__blurb">{essay.blurb}</p>
                 </div>
               </a>

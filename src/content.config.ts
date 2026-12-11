@@ -8,6 +8,10 @@ const news = defineCollection({
     /** Optional display label when the exact day is unknown (e.g. "Early 2025"). */
     date_label: z.string().optional(),
     title: z.string().optional(),
+    url: z.url().optional(),
+    type: z
+      .enum(['Press', 'Paper', 'Report', 'Talk', 'Appointment', 'Grant', 'Teaching'])
+      .optional(),
   }),
 });
 
@@ -21,6 +25,13 @@ const blog = defineCollection({
     image: z.string().optional(),
     /** Optional sharing image, independent of the visible feature image. */
     social_image: z.string().optional(),
+    listing_art: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+        credit: z.string(),
+      })
+      .optional(),
     /** Optional caption shown under the feature image. */
     image_caption: z.string().optional(),
     tags: z.array(z.string()).default([]),

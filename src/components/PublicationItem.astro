@@ -38,15 +38,19 @@ const fullTextUrl = pub.oaUrl !== titleUrl ? pub.oaUrl : undefined;
       {titleUrl ? <a href={titleUrl}>{pub.title}</a> : pub.title}
     </p>
     {showAuthors && <p class="pub-item__meta">{pub.authors}</p>}
-    <p class="pub-item__meta">
+    <p class="pub-item__meta pub-item__venue">
       <em>{pub.venue || 'Preprint / report'}</em>{pub.year ? `, ${pub.year}` : ''}
       {
-        isPreprint && (
+        isPreprint && !/preprint/i.test(pub.venue ?? '') && (
           <span class="pub-item__badge pub-item__badge--preprint">Preprint</span>
         )
       }
       {isPolicy && <span class="pub-item__badge pub-item__badge--policy">Policy</span>}
-      {pub.isOpenAccess && <span class="pub-item__badge pub-item__badge--oa">Open</span>}
+      {
+        pub.isOpenAccess && !fullTextUrl && (
+          <span class="pub-item__badge pub-item__badge--oa">Open access</span>
+        )
+      }
     </p>
     {
       noteText && (

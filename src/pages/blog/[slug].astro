@@ -31,7 +31,9 @@ const showToc = post.data.show_toc && tocHeadings.length >= 2;
 >
   <article class:list={['post-layout', showToc && 'post-layout--with-toc']}>
     <header class="post-intro">
-      <p class="mute">
+      <p class="post-intro__meta">
+        <a href="/blog/">Blog</a>
+        <span aria-hidden="true"> · </span>
         <time datetime={dateAttr(post.data.date)}>
           {
             formatDate(post.data.date, {
@@ -62,7 +64,7 @@ const showToc = post.data.show_toc && tocHeadings.length >= 2;
       <Content />
     </div>
   </article>
-  <p style="margin-top: 3rem">
+  <p class="post-back">
     <a href="/blog/">← Back to blog</a>
   </p>
 
